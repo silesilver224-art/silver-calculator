@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Brushed silver outer rounded frame -->
+    <path
+        android:pathData="M34,24 L74,24 A10,10 0 0,1 84,34 L84,74 A10,10 0 0,1 74,84 L34,84 A10,10 0 0,1 24,74 L24,34 A10,10 0 0,1 34,24 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="84"
+                android:endY="84"
+                android:startX="24"
+                android:startY="24"
+                android:type="linear">
+                <item android:color="#F1F5F9" android:offset="0.0" />
+                <item android:color="#CBD5E1" android:offset="0.5" />
+                <item android:color="#94A3B8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner dark slate calculator body -->
+    <path
+        android:fillColor="#151922"
+        android:pathData="M35,28 L73,28 A7,7 0 0,1 80,35 L80,73 A7,7 0 0,1 73,80 L35,80 A7,7 0 0,1 28,73 L28,35 A7,7 0 0,1 35,28 Z" />
+    <!-- Top display bar -->
+    <path
+        android:fillColor="#262E3D"
+        android:pathData="M35,33 L73,33 A3,3 0 0,1 76,36 L76,45 A3,3 0 0,1 73,48 L35,48 A3,3 0 0,1 32,45 L32,36 A3,3 0 0,1 35,33 Z" />
+    <!-- Display accent dot -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M68,40.5 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <!-- Plus symbol (top-left) -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M38,54 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" />
+    <!-- Minus symbol (top-right) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M62,58 h12 v4 h-12 z" />
+    <!-- Equals / accent pill (bottom-right) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M62,67 h12 v3.5 h-12 z M62,73 h12 v3.5 h-12 z" />
+    <!-- Silver key dots (bottom-left) -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M36,70 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M46,70 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>
