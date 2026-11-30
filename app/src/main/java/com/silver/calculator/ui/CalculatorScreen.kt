@@ -42,7 +42,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,7 +59,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.silver.calculator.currency.CurrencyConverterContent
+import com.silver.calculator.currency.CurrencyUiState
+import com.silver.calculator.currency.CurrencyViewModel
 import com.silver.calculator.ui.theme.LocalSilverPalette
+
+private enum class SilverTab {
+    CALCULATOR, CONVERTER
+}
 
 private enum class KeyStyle {
     NUMBER, FUNCTION, OPERATOR, EQUALS
@@ -74,10 +83,13 @@ private data class CalcKey(
 @Composable
 fun CalculatorScreen(
     state: CalculatorUiState,
-    viewModel: CalculatorViewModel
+    viewModel: CalculatorViewModel,
+    currencyState: CurrencyUiState? = null,
+    currencyViewModel: CurrencyViewModel? = null
 ) {
     val palette = LocalSilverPalette.current
     val haptics = LocalHapticFeedback.current
+    var activeTab by remember { mutableStateOf(SilverTab.CALCULATOR) }
 
     fun perform(action: () -> Unit) {
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -152,21 +164,23 @@ fun CalculatorScreen(
                 )
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { viewModel.onSetShowHistory(true) }) {
-                        BadgedBox(
-                            badge = {
-                                if (state.history.isNotEmpty()) {
-                                    Badge {
-                                        Text(text = state.history.size.toString())
+                    if (activeTab == SilverTab.CALCULATOR) {
+                        IconButton(onClick = { viewModel.onSetShowHistory(true) }) {
+                            BadgedBox(
+                                badge = {
+                                    if (state.history.isNotEmpty()) {
+                                        Badge {
+                                            Text(text = state.history.size.toString())
+                                        }
                                     }
                                 }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.History,
+                                    contentDescription = "Calculation History",
+                                    tint = palette.accentSilver
+                                )
                             }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.History,
-                                contentDescription = "Calculation History",
-                                tint = palette.accentSilver
-                            )
                         }
                     }
 
@@ -179,6 +193,52 @@ fun CalculatorScreen(
                     }
                 }
             }
+
+            if (currencyState != null && currencyViewModel != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(palette.displaySurface)
+                        .border(1.dp, palette.displayBorder, RoundedCornerShape(16.dp))
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    listOf(
+                        SilverTab.CALCULATOR to "Calculator",
+                        SilverTab.CONVERTER to "Currency"
+                    ).forEach { (tab, title) ->
+                        val selected = activeTab == tab
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(
+                                    if (selected) palette.equalsKey else Color.Transparent
+                                )
+                                .clickable { activeTab = tab }
+                                .padding(vertical = 8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = title,
+                                fontSize = 14.sp,
+                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                                color = if (selected) palette.equalsKeyText else palette.subtleText
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (activeTab == SilverTab.CONVERTER && currencyState != null && currencyViewModel != null) {
+                CurrencyConverterContent(
+                    state = currencyState,
+                    viewModel = currencyViewModel,
+                    modifier = Modifier.weight(1f)
+                )
+            } else {
 
             // Display Card
             Column(
@@ -265,6 +325,7 @@ fun CalculatorScreen(
                         }
                     }
                 }
+            }
             }
         }
     }

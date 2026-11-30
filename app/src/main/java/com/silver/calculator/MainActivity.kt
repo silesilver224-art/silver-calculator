@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.silver.calculator.currency.CurrencyViewModel
 import com.silver.calculator.ui.CalculatorScreen
 import com.silver.calculator.ui.CalculatorViewModel
 import com.silver.calculator.ui.theme.SilverCalculatorTheme
@@ -19,7 +20,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val viewModel: CalculatorViewModel = viewModel()
+            val currencyViewModel: CurrencyViewModel = viewModel()
             val state by viewModel.uiState.collectAsState()
+            val currencyState by currencyViewModel.uiState.collectAsState()
 
             LaunchedEffect(state.isDarkTheme) {
                 val style = if (state.isDarkTheme) {
@@ -34,7 +37,12 @@ class MainActivity : ComponentActivity() {
             }
 
             SilverCalculatorTheme(darkTheme = state.isDarkTheme) {
-                CalculatorScreen(state = state, viewModel = viewModel)
+                CalculatorScreen(
+                    state = state,
+                    viewModel = viewModel,
+                    currencyState = currencyState,
+                    currencyViewModel = currencyViewModel
+                )
             }
         }
     }
